@@ -1,4 +1,6 @@
 /target
+/dist
+/nsis-cache
 **/*.rs.bk
 *.pdb
 *.ilk

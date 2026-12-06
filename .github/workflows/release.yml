@@ -73,6 +73,22 @@ jobs:
       - name: Сборка CLI и окна
         run: cargo build --release --target ${{ matrix.target }} -p mcpad-cli -p mcpad-gui
 
+      # Установщик для Windows: один .exe, который ставит и CLI, и окно.
+      # NSIS скачивается как портативный архив, в систему ничего не ставится.
+      - name: Кэш NSIS
+        if: runner.os == 'Windows'
+        uses: actions/cache@v4
+        with:
+          path: mcpad/nsis-cache
+          key: nsis-3.11-${{ runner.os }}
+
+      - name: Сборка установщика (NSIS)
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          $version = "${{ github.ref_name }}".TrimStart('v')
+          ./scripts/build-installer.ps1 -Version $version -BuildDir "target/${{ matrix.target }}/release" -OutDir dist -CacheDir nsis-cache
+
       - name: Упаковка (Windows)
         if: runner.os == 'Windows'
         shell: pwsh
@@ -88,6 +104,13 @@ jobs:
           $hash = (Get-FileHash $archive -Algorithm SHA256).Hash.ToLower()
           "$hash  mcpad-$version-${{ matrix.target }}.zip" |
             Out-File -FilePath "$archive.sha256" -Encoding ascii
+          # Контрольная сумма установщика — рядом с ним.
+          $installer = "dist/MCPad-$($version.TrimStart('v'))-Setup.exe"
+          if (Test-Path $installer) {
+            $hash = (Get-FileHash $installer -Algorithm SHA256).Hash.ToLower()
+            "$hash  $(Split-Path -Leaf $installer)" |
+              Out-File -FilePath "$installer.sha256" -Encoding ascii
+          }
 
       - name: Упаковка (Unix)
         if: runner.os != 'Windows'
@@ -114,6 +137,7 @@ jobs:
             mcpad/dist/*.zip
             mcpad/dist/*.tar.gz
             mcpad/dist/*.sha256
+            mcpad/dist/*.exe
           if-no-files-found: error
 
   release:
@@ -138,7 +162,7 @@ jobs:
           set -euo pipefail
           # Артефакты скачиваются в корень рабочего каталога, а не в mcpad/.
           cd "$GITHUB_WORKSPACE/artifacts"
-          files=$(find . -maxdepth 1 -type f \( -name '*.zip' -o -name '*.tar.gz' -o -name '*.sha256' \) -printf '%f\n' | sort)
+          files=$(find . -maxdepth 1 -type f \( -name '*.zip' -o -name '*.tar.gz' -o -name '*.sha256' -o -name '*.exe' \) -printf '%f\n' | sort)
           echo "Файлы релиза:"; echo "$files"
           notes=$(mktemp)
           {
@@ -150,7 +174,16 @@ jobs:
             echo
             echo "* \`mcpad\` — командная строка: список процессов, снимок системы, подробности процесса, модули, возможности платформы, замер времени снимка;"
             echo "* \`mcpad-gui\` — окно на egui: процессы, дерево, производительность, canvas-графы;"
+            echo "* \`MCPad-<версия>-Setup.exe\` — установщик для Windows: ставит и CLI, и окно, ярлык в меню «Пуск», деинсталлятор. Права администратора не нужны;"
             echo "* \`themes/\` — образцы JSON-тем."
+            echo
+            echo "### Установка на Windows"
+            echo
+            echo '```'
+            echo "MCPad-<версия>-Setup.exe   # запустить и нажать «Установить»"
+            echo '```'
+            echo
+            echo "Установка идёт в %LOCALAPPDATA%\\Programs\\MCPad, права администратора не требуются."
             echo
             echo "### Запуск"
             echo

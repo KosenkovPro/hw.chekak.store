@@ -1890,7 +1890,7 @@ checksum = "5d15f86d12da44cd8d4ec3c73984537eb7f4cadcb9776a575a0a8a05ca11005c"
 
 [[package]]
 name = "mcpad-backends-linux"
-version = "0.2.0"
+version = "0.2.1"
 dependencies = [
  "libc",
  "mcpad-core",
@@ -1899,7 +1899,7 @@ dependencies = [
 
 [[package]]
 name = "mcpad-backends-macos"
-version = "0.2.0"
+version = "0.2.1"
 dependencies = [
  "libc",
  "mcpad-core",
@@ -1908,7 +1908,7 @@ dependencies = [
 
 [[package]]
 name = "mcpad-backends-windows"
-version = "0.2.0"
+version = "0.2.1"
 dependencies = [
  "mcpad-core",
  "mcpad-probe",
@@ -1917,7 +1917,7 @@ dependencies = [
 
 [[package]]
 name = "mcpad-canvas"
-version = "0.2.0"
+version = "0.2.1"
 dependencies = [
  "egui",
  "mcpad-core",
@@ -1927,7 +1927,7 @@ dependencies = [
 
 [[package]]
 name = "mcpad-chart"
-version = "0.2.0"
+version = "0.2.1"
 dependencies = [
  "egui",
  "mcpad-series",
@@ -1936,7 +1936,7 @@ dependencies = [
 
 [[package]]
 name = "mcpad-cli"
-version = "0.2.0"
+version = "0.2.1"
 dependencies = [
  "clap",
  "mcpad-backends-linux",
@@ -1950,7 +1950,7 @@ dependencies = [
 
 [[package]]
 name = "mcpad-core"
-version = "0.2.0"
+version = "0.2.1"
 dependencies = [
  "serde",
  "serde_json",
@@ -1958,7 +1958,7 @@ dependencies = [
 
 [[package]]
 name = "mcpad-gui"
-version = "0.2.0"
+version = "0.2.1"
 dependencies = [
  "eframe",
  "egui",
@@ -1977,14 +1977,14 @@ dependencies = [
 
 [[package]]
 name = "mcpad-probe"
-version = "0.2.0"
+version = "0.2.1"
 dependencies = [
  "mcpad-core",
 ]
 
 [[package]]
 name = "mcpad-sampler"
-version = "0.2.0"
+version = "0.2.1"
 dependencies = [
  "mcpad-core",
  "mcpad-probe",
@@ -1992,14 +1992,14 @@ dependencies = [
 
 [[package]]
 name = "mcpad-series"
-version = "0.2.0"
+version = "0.2.1"
 dependencies = [
  "serde",
 ]
 
 [[package]]
 name = "mcpad-theme"
-version = "0.2.0"
+version = "0.2.1"
 dependencies = [
  "serde",
  "serde_json",
